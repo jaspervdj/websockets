@@ -106,6 +106,8 @@ Test-suite websockets-tests
   Hs-source-dirs:   src tests/haskell
   Main-is:          TestSuite.hs
   Ghc-options:      -Wall
+  if os(windows)
+    Ghc-options:    -threaded -rtsopts -with-rtsopts "--io-manager=native"
   C-sources:        cbits/cbits.c
   Default-language: Haskell2010
 
